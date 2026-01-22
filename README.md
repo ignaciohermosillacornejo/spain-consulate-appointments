@@ -1,48 +1,72 @@
-# spain-consulate-appointments
+# Spain Consulate Appointment Checker
 
-Basic script that automatically checks for availability of appointments for the Spanish consulate in Santiago, Chile and notifies user if anything is found
+> **ARCHIVED - NO LONGER MAINTAINED**
+>
+> As of October 22, 2025, the application window for Spanish citizenship under the **"Law of Grandchildren" (Ley de Nietos / Ley de Memoria Democrática)** has officially closed. This repo is no longer maintained or monitored, and the script no longer works as the application portal is closed.
+>
+> It served its purpose and helped during the application period. Keeping it public for historical and educational purposes.
 
-## Status of the project
-This is not a scalble/maintainable solution since it has been built in a very short time-frame. It is for personal use only! I won't respond to any issues and don't expect any support.
+---
 
-## Environment
+## What was this?
 
-Linux/MacOS + NodeJS 20
+An automated tool to solve a simple problem: **getting an appointment at the Spanish Consulate in Santiago, Chile was very difficult.** Slots would appear and disappear within seconds, and manually refreshing the page was a losing battle.
 
-## Install dependencies
+This script automated the process:
+1. Used **Puppeteer** (headless browser automation) to navigate the Spanish consulate's appointment system
+2. Checked if "LEY MEMORIA" appointment slots were available
+3. Sent **instant push notifications** to your phone via Pushover when slots opened up
 
-Run the command
+It ran on a schedule (via cron job or render.com), checking continuously so you didn't have to.
+
+---
+
+## Technical Details
+
+### Environment
+
+- Linux/MacOS
+- Node.js 20
+
+### Installation
+
 ```bash
 npm install
 ```
 
-## Run the script
-The script runs once and exits after being triggered. You want to write your own wrapper arround it or use a scheduler to trigger it.
+### Running the Script
+
+The script runs once per execution. Use a scheduler (cron, render.com cron jobs, etc.) to run it periodically.
 
 ```bash
 node index.js
 ```
 
-To run in production, set `NODE_ENV` to production, or just to run it once do
+For production mode:
 ```bash
-NODE_END=production node index.js
+NODE_ENV=production node index.js
 ```
 
+### Push Notifications (Pushover)
 
-## Push Over
+The script used [Pushover](https://pushover.net/) for notifications—a one-time $4.99 payment for 10k push notifications per month.
 
-I'm using push over for notification
-
-[Pushover](https://pushover.net/) is a service that enables to easily send Push Notifications to devices, I like it because by paying just once in a lifetime ($4.99 USD as of 2024) I get 10k free push notifications a month per project, more than enough for my personal needs. After installing the App on your smartphone, you need to set the following enviroment variables
-
+Required environment variables:
 ```
 PUSHOVER_APP_TOKEN=<App key>
 PUSHOVER_USER_KEY=<User or Group key>
 ```
 
+### Deployment on Render
 
-## Render
+This was deployed on render.com. Due to Puppeteer cache issues, a workaround was needed:
 
-This app is being run on render.com.
+- Set `PUPPETEER_CACHE_DIR=/opt/render/project/puppeteer`
+- Use the `render-build` and `render-run` commands
+- See `puppeteer.config.cjs` for the cache workaround
 
-There's a known issue where the cache used by puppeteer is not found, `puppeteer.config.cjs` is a workaround where we reset the cache. On render.com you also need to set `PUPPETEER_CACHE_DIR=/opt/render/project/puppeteer`. Also use the render-build and render-run commands as per [this](https://github.com/puppeteer/puppeteer/issues/9694#issuecomment-1836455429) comment which fixes the issue.
+---
+
+## Note
+
+Built quickly for personal use. Never meant to be scalable or maintainable—just a tool that got the job done when it mattered.
