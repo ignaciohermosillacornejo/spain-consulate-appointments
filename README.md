@@ -2,23 +2,15 @@
 
 > **ARCHIVED - NO LONGER MAINTAINED**
 >
-> As of 2026, the application window for Spanish citizenship under the **"Law of Grandchildren" (Ley de Nietos / Ley de Memoria Democrática)** has officially closed. This repository is no longer maintained or monitored, and the script will no longer function as intended.
+> As of 2026, the application window for Spanish citizenship under the **"Law of Grandchildren" (Ley de Nietos / Ley de Memoria Democrática)** has officially closed. This repo is no longer maintained or monitored, and the script no longer works as the application portal is closed.
 >
-> This project served its purpose and helped during the application period. It remains public for historical and educational purposes.
+> It served its purpose and helped during the application period. Keeping it public for historical and educational purposes.
 
 ---
 
 ## What was this?
 
-This was an automated tool built to solve a very specific problem: **getting an appointment at the Spanish Consulate in Santiago, Chile was nearly impossible.**
-
-### The Background
-
-Spain's **Democratic Memory Law** (Ley de Memoria Democrática), commonly known as the "Law of Grandchildren" (Ley de Nietos), allowed descendants of Spanish citizens who fled or were exiled during the Spanish Civil War and Franco's dictatorship to claim Spanish citizenship. This was a historic opportunity for many families across Latin America to reconnect with their roots.
-
-However, the demand was overwhelming. Consulates were flooded with applications, and appointment slots would appear and disappear within seconds. Manually refreshing the page was a losing battle.
-
-### The Solution
+An automated tool to solve a simple problem: **getting an appointment at the Spanish Consulate in Santiago, Chile was very difficult.** Slots would appear and disappear within seconds, and manually refreshing the page was a losing battle.
 
 This script automated the process:
 1. Used **Puppeteer** (headless browser automation) to navigate the Spanish consulate's appointment system
@@ -29,7 +21,7 @@ It ran on a schedule (via cron job or render.com), checking continuously so you 
 
 ---
 
-## Technical Details (for reference)
+## Technical Details
 
 ### Environment
 
@@ -75,6 +67,6 @@ This was deployed on render.com. Due to Puppeteer cache issues, a workaround was
 
 ---
 
-## License
+## Note
 
-This project was built quickly for personal use during the application window. It was never intended to be a scalable or maintainable solution—just a tool that got the job done when it mattered.
+Built quickly for personal use. Never meant to be scalable or maintainable—just a tool that got the job done when it mattered.
