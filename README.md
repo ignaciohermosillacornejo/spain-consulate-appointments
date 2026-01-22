@@ -2,7 +2,7 @@
 
 > **ARCHIVED - NO LONGER MAINTAINED**
 >
-> As of 2026, the application window for Spanish citizenship under the **"Law of Grandchildren" (Ley de Nietos / Ley de Memoria Democrática)** has officially closed. This repo is no longer maintained or monitored, and the script no longer works as the application portal is closed.
+> As of October 22, 2025, the application window for Spanish citizenship under the **"Law of Grandchildren" (Ley de Nietos / Ley de Memoria Democrática)** has officially closed. This repo is no longer maintained or monitored, and the script no longer works as the application portal is closed.
 >
 > It served its purpose and helped during the application period. Keeping it public for historical and educational purposes.
 
